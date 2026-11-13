@@ -1804,7 +1804,7 @@
     "title": "Jazz Room New Orleans @ Café Berlín",
     "location": "Café Berlín\nCostanilla de los Ángeles, 20, 28013 Madrid, España",
     "start": "2026-11-22T00:00:00",
-    "allDay": false,
+    "allDay": true,
     "url": ""
   },
   {
