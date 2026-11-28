@@ -1881,8 +1881,8 @@
   {
     "title": "The Jakob Manz Project @ VIVA Kulturforum",
     "location": "VIVA Kulturforum\nWindmühlenstraße 2a, 07937 Zeulenroda-Triebes, Thüringen, Deutschland",
-    "start": "2027-06-19T00:00:00",
-    "allDay": true,
+    "start": "2027-06-19T20:00:00",
+    "allDay": false,
     "url": "https://jakobmanz.de"
   },
   {
