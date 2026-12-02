@@ -6,7 +6,7 @@ METHOD:PUBLISH
 X-WR-CALNAME:Leo Asal – Termine
 BEGIN:VEVENT
 UID:427a2ecde69ac4bf@leoasal.com
-DTSTAMP:20261202T142326Z
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270113T190000
 DTEND;TZID=Europe/Berlin:20270113T210000
 SUMMARY:Shuteen Erdenebaatar Quartet @ Jamboree
@@ -14,109 +14,109 @@ LOCATION:Jamboree\, Plaça Reial\, 17\, 08002 Barcelona\, ES
 END:VEVENT
 BEGIN:VEVENT
 UID:40eace031c74b473@leoasal.com
-DTSTAMP:20261202T142326Z
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270113T210000
 DTEND;TZID=Europe/Berlin:20270113T230000
 SUMMARY:Shuteen Erdenebaatar Quartet @ Jamboree
 LOCATION:Jamboree\, Plaça Reial\, 17\, 08002 Barcelona\, ES
 END:VEVENT
 BEGIN:VEVENT
-UID:036c3381d7fbd23f@leoasal.com
-DTSTAMP:20261202T142326Z
+UID:2689704d8e80ccbd@leoasal.com
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270115T000000
 DTEND;TZID=Europe/Berlin:20270115T020000
-SUMMARY:Jakob Bänsch Quartett @ Windmills Craftworks\, Bangalore
-LOCATION:Windmills Craftworks\, 331\, Road 5B\, EPIP Zone\, Whitefield\, Bengaluru 560066\, IN
+SUMMARY:Jakob Bänsch Quartett @ Windmills Craftworks\, Bangalore (IN)
+LOCATION:Windmills Craftworks\, 331\, Road 5B\, EPIP Zone\, Whitefield\, Bengaluru 560066\, Indien
 END:VEVENT
 BEGIN:VEVENT
-UID:4bc7ca8f9959c76e@leoasal.com
-DTSTAMP:20261202T142326Z
+UID:0ca23cf7d086dae0@leoasal.com
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270116T000000
 DTEND;TZID=Europe/Berlin:20270116T020000
-SUMMARY:Jakob Bänsch Quartett @ Windmills Craftworks\, Bangalore
-LOCATION:Windmills Craftworks\, 331\, Road 5B\, EPIP Zone\, Whitefield\, Bengaluru 560066\, IN
+SUMMARY:Jakob Bänsch Quartett @ Windmills Craftworks\, Bangalore (IN)
+LOCATION:Windmills Craftworks\, 331\, Road 5B\, EPIP Zone\, Whitefield\, Bengaluru 560066\, Indien
 END:VEVENT
 BEGIN:VEVENT
-UID:052b0a7ebef2e670@leoasal.com
-DTSTAMP:20261202T142326Z
+UID:3b7fac52bc1ea698@leoasal.com
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270121T000000
 DTEND;TZID=Europe/Berlin:20270121T020000
-SUMMARY:Jakob Bänsch Quartett @ NMACC\, Mumbai
-LOCATION:Nita Mukesh Ambani Cultural Centre (NMACC)\, G Block\, Bandra Kurla Complex\, Mumbai 400098\, IN
+SUMMARY:Jakob Bänsch Quartett @ NMACC\, Mumbai (IN)
+LOCATION:Nita Mukesh Ambani Cultural Centre (NMACC)\, G Block\, Bandra Kurla Complex\, Mumbai 400098\, Indien
 END:VEVENT
 BEGIN:VEVENT
-UID:8b7c71418d042042@leoasal.com
-DTSTAMP:20261202T142326Z
+UID:0f86194cb7368e92@leoasal.com
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270122T000000
 DTEND;TZID=Europe/Berlin:20270122T020000
-SUMMARY:Jakob Bänsch Quartett @ Windmills Craftworks\, Hyderabad
-LOCATION:Windmills Craftworks\, Knowledge City\, Silpa Gram Craft Village\, Madhapur\, Hyderabad\, Telangana 500032\, IN
+SUMMARY:Jakob Bänsch Quartett @ Windmills Craftworks\, Hyderabad (IN)
+LOCATION:Windmills Craftworks\, Knowledge City\, Silpa Gram Craft Village\, Madhapur\, Hyderabad\, Telangana 500032\, Indien
 END:VEVENT
 BEGIN:VEVENT
-UID:9bf6568a02fbc559@leoasal.com
-DTSTAMP:20261202T142326Z
+UID:1e2c3d2117ce5865@leoasal.com
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270123T000000
 DTEND;TZID=Europe/Berlin:20270123T020000
-SUMMARY:Jakob Bänsch Quartett @ Windmills Craftworks\, Hyderabad
-LOCATION:Windmills Craftworks\, Knowledge City\, Silpa Gram Craft Village\, Madhapur\, Hyderabad\, Telangana 500032\, IN
+SUMMARY:Jakob Bänsch Quartett @ Windmills Craftworks\, Hyderabad (IN)
+LOCATION:Windmills Craftworks\, Knowledge City\, Silpa Gram Craft Village\, Madhapur\, Hyderabad\, Telangana 500032\, Indien
 END:VEVENT
 BEGIN:VEVENT
-UID:287e355253abc533@leoasal.com
-DTSTAMP:20261202T142326Z
+UID:a13119abf9dd3a54@leoasal.com
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270308T200000
 DTEND;TZID=Europe/Berlin:20270308T220000
-SUMMARY:The Jakob Manz Project @ Nica Jazz Club
-LOCATION:Nica Jazz Club\, Alter Wall 20\, 20457 Hamburg\, DE
+SUMMARY:The Jakob Manz Project @ Nica Jazz Club (DE)
+LOCATION:Nica Jazz Club\, Alter Wall 20\, 20457 Hamburg\, Deutschland
 URL:https://jakobmanz.de
 END:VEVENT
 BEGIN:VEVENT
-UID:5e1f8f5529c60102@leoasal.com
-DTSTAMP:20261202T142326Z
+UID:9bd1b27c990a8083@leoasal.com
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270309T193000
 DTEND;TZID=Europe/Berlin:20270309T213000
-SUMMARY:The Jakob Manz Project @ Haus des Gastes Baabe
-LOCATION:Haus des Gastes Baabe\, Am Kurpark 9\, 18586 Baabe\, Mecklenburg-Vorpommern\, DE
+SUMMARY:The Jakob Manz Project @ Haus des Gastes Baabe (DE)
+LOCATION:Haus des Gastes Baabe\, Am Kurpark 9\, 18586 Baabe\, Mecklenburg-Vorpommern\, Deutschland
 URL:https://jakobmanz.de
 END:VEVENT
 BEGIN:VEVENT
-UID:f9188ce2a31ab7f5@leoasal.com
-DTSTAMP:20261202T142326Z
+UID:b45bde947246b31a@leoasal.com
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270319T214500
 DTEND;TZID=Europe/Berlin:20270319T234500
-SUMMARY:The Jakob Manz Project @ Backnanger Bürgerhaus
-LOCATION:Backnanger Bürgerhaus\, Bahnhofstraße 7\, 71522 Backnang\, Baden-Württemberg\, DE
+SUMMARY:The Jakob Manz Project @ Backnanger Bürgerhaus (DE)
+LOCATION:Backnanger Bürgerhaus\, Bahnhofstraße 7\, 71522 Backnang\, Baden-Württemberg\, Deutschland
 URL:https://jakobmanz.de
 END:VEVENT
 BEGIN:VEVENT
-UID:c9b76319e29ffc66@leoasal.com
-DTSTAMP:20261202T142326Z
+UID:14669086d5488ac2@leoasal.com
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270411T110000
 DTEND;TZID=Europe/Berlin:20270411T130000
-SUMMARY:Jakob Bänsch Quartett @ Essen
-LOCATION:Philharmonie Essen (Kleiner Saal)\, Huyssenallee 53\, 45128 Essen\, DE
+SUMMARY:Jakob Bänsch Quartett @ Essen (DE)
+LOCATION:Philharmonie Essen (Kleiner Saal)\, Huyssenallee 53\, 45128 Essen\, Deutschland
 URL:https://jakobbaensch.com
 END:VEVENT
 BEGIN:VEVENT
-UID:69c076d03a5d5e76@leoasal.com
-DTSTAMP:20261202T142326Z
+UID:883419455b57e5b5@leoasal.com
+DTSTAMP:20261202T155235Z
 DTSTART;VALUE=DATE:20270511
 DTEND;VALUE=DATE:20270517
-SUMMARY:Algarve Smooth Jazz Festival
-LOCATION:Pine Cliffs Resort\, Albufeira\, PT
+SUMMARY:Algarve Smooth Jazz Festival (PT)
+LOCATION:Pine Cliffs Resort\, Albufeira\, Portugal
 URL:https://smoothjazzeurope.eu
 END:VEVENT
 BEGIN:VEVENT
-UID:881c776c6a84e6b1@leoasal.com
-DTSTAMP:20261202T142326Z
+UID:5585e94f844e060c@leoasal.com
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270619T200000
 DTEND;TZID=Europe/Berlin:20270619T220000
-SUMMARY:The Jakob Manz Project @ VIVA Kulturforum
-LOCATION:VIVA Kulturforum\, Windmühlenstraße 2a\, 07937 Zeulenroda-Triebes\, Thüringen\, DE
+SUMMARY:The Jakob Manz Project @ VIVA Kulturforum (DE)
+LOCATION:VIVA Kulturforum\, Windmühlenstraße 2a\, 07937 Zeulenroda-Triebes\, Thüringen\, Deutschland
 URL:https://jakobmanz.de
 END:VEVENT
 BEGIN:VEVENT
 UID:3f0ab22fe5ab82cb@leoasal.com
-DTSTAMP:20261202T142326Z
+DTSTAMP:20261202T155235Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270725
 SUMMARY:Smooth Jazz Rhine Cruise
@@ -124,12 +124,12 @@ LOCATION:MS AMADEUS Queen (Rheinkreuzfahrt)\, Basel – Amsterdam
 URL:https://www.smoothjazzeurope.eu
 END:VEVENT
 BEGIN:VEVENT
-UID:4db1f2b586571997@leoasal.com
-DTSTAMP:20261202T142326Z
+UID:19710ddafc304e7b@leoasal.com
+DTSTAMP:20261202T155235Z
 DTSTART;TZID=Europe/Berlin:20270924T211500
 DTEND;TZID=Europe/Berlin:20270924T231500
-SUMMARY:The Jakob Manz Project @ Zeughaus Lindau
-LOCATION:Zeughaus Lindau\, Lindau\, DE
+SUMMARY:The Jakob Manz Project @ Zeughaus Lindau (DE)
+LOCATION:Zeughaus Lindau\, Lindau\, Deutschland
 URL:https://jakobmanz.de
 END:VEVENT
 END:VCALENDAR
