@@ -23,6 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Interne Doku gehört nicht auf leoasal.com (bleibt nur im Repo).
+      - name: Remove internal docs from the published site
+        run: rm -rf ./*.md ./docs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: "."
