@@ -5,6 +5,12 @@ Aktueller Zustand/Architektur steht in `CLAUDE.md`, nicht hier.
 
 ## Erledigt (chronologisch, neueste zuerst)
 
+- **Doku aufgeräumt, nicht mehr auf der Live-Seite (2026-12-12).** `deploy-pages.yml`
+  entfernt `*.md` und `docs/` vor dem Hochladen (`leoasal.com/CLAUDE.md` war
+  abrufbar). `CLAUDE.md` gekürzt: Menü-Archiv, Galerien/Lightbox und Gear nach
+  `docs/`. Veraltetes korrigiert (Sync monatlich, Lessons in den Aufzählungen,
+  Pfad, alter Worktree, Abo-Link, YouTube-Seiten).
+
 - **Neue Sektion „Lessons“ / Unterricht (2026-11-05).** Neuer Nav-Punkt und
   Sektion `#lessons` zwischen Gear und Contact (Drum-Unterricht: Einzelstunden
   und Workshops, sechs Schwerpunkte als dreispaltige Liste, CTA auf Kontakt).

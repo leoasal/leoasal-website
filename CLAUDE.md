@@ -37,6 +37,10 @@ das Repo ist öffentlich, der Ordner enthält private Notizen. Darin:
 Agenten (Kalenderpflege, s. Abschnitt "Kalenderpflege" unten). Nicht
 versehentlich mit `git add -A` o.ä. doch committen.
 
+**Nicht mitveröffentlicht:** `deploy-pages.yml` entfernt `*.md` und `docs/` vor
+dem Hochladen (seit 12.12.2026). Im öffentlichen GitHub-Repo sind sie trotzdem
+lesbar: nichts Vertrauliches hineinschreiben.
+
 ## Zwei Aufgabenbereiche (ein Agent)
 
 1. **Website-Code & Design** — dieses Dokument. Repo, HTML/CSS/JS, i18n,
@@ -48,14 +52,14 @@ versehentlich mit `git add -A` o.ä. doch committen.
    `Website Kalender/leoasal-calendar-handoff.md` (gitignored, weil es
    Leos Kalenderstruktur + interne Booking-Infos enthält) — bei
    Kalenderarbeit zuerst das komplett lesen und danach dort aktualisieren.
-   Kurzüberblick unten unter "Kalenderpflege". Läuft zusätzlich 1×/Woche
-   automatisch als geplanter Task `leoasal-calendar-weekly-sync` (bleibt
+   Kurzüberblick unten unter "Kalenderpflege". Läuft zusätzlich 1×/Monat
+   (am 1., 17:00) automatisch als geplanter Task `leoasal-calendar-weekly-sync` (bleibt
    bestehen — reine Automatisierung).
 
 ## Lokal arbeiten
 
 ```bash
-cd ~/Documents/leoasal-website
+cd ~/Documents/Admin/leoasal-website
 python3 -m http.server 5173
 ```
 → http://localhost:5173 (Doppelklick auf `index.html` funktioniert NICHT,
@@ -105,7 +109,7 @@ Runterscrollen auf der Startseite zum exakt selben Ergebnis führen ("die
 Unterscheidung zwischen Scrollen und den einzelnen Seiten soll es nicht
 mehr geben"). Der komplette Inhalt dieser 7 Bereiche lebt ausschließlich
 als Sektionen in `index.html` (`#blog`, `#bio`, `#dates`, `#projects`,
-`#gear`, `#contact` — in dieser Reihenfolge, Blog zuerst direkt nach dem
+`#gear`, `#lessons`, `#contact` — in dieser Reihenfolge, Blog zuerst direkt nach dem
 Hero, Gear vor Contact — 2026-09-30 auf Leos Wunsch von "letzter Punkt"
 auf "5. Punkt, vor Contact" korrigiert). `blog.html`/`bio.html`/
 `dates.html`/`projects.html`/`gear.html`/`contact.html` existieren nur
@@ -241,7 +245,7 @@ Er klappt `.menu-panel` auf — ein weißes Dropdown, das an der Unterkante des
 Headers hängt (`position:absolute; top:100%`, rechtsbündig zur Container-
 Kante, halbtransparentes Milchglas `rgba(255,255,255,.72)` + `blur(14px)`, 0.25 s
 Ein-/Ausblenden; Leo: "etwas transparent"), mit den 8 Punkten Home/Blog/
-Bio/Dates/Projects/Gear/Contact untereinander. `assets/js/menu.js` steuert
+Bio/Dates/Projects/Gear/Lessons/Contact untereinander. `assets/js/menu.js` steuert
 Auf/Zu (Klick auf den Button, Klick außerhalb, Esc, Klick auf einen Eintrag)
 und zieht unterhalb 480 px die `.site-social`-Icons per `matchMedia` aus der
 Kopfzeile ins Dropdown (dort kein Platz; Tidal & Co. wären sonst abgeschnitten
@@ -259,127 +263,7 @@ JSONs; auf impressum/datenschutz hartcodiert "Menü". Es gibt keine
 `.site-nav`, `.side-rail`, `.mobile-nav` mehr und keinen Bottom-Bar-
 `main`-Abstand.
 
-> **Archiv: Marker-Rail-Variante** (bis 2026-10-02 live). Vollständig
-> erhalten als Branch `menu-option-side-rail` (Stand der Rail) bzw. Tag
-> `menu-rail-last-main` (letzter `main`-Commit vor dem Dropdown-Merge, inkl.
-> aller damaligen Doku). Zurückwechseln: `git revert -m 1 <Merge-Commit>`
-> oder die Dateien aus dem Tag holen (`git checkout menu-rail-last-main --
-> index.html <alle Unterseiten> assets/css/style.css assets/js/
-> anchor-scroll.js`), `menu.js`-Einbindung entfernen. Der folgende Abschnitt
-> bis "Home-Punkt" beschreibt diese **nicht mehr aktive** Variante, bleibt
-> aber bewusst stehen, falls Leo wieder wechseln will.
-
-**Header/Nav-Layout, dreistufig responsiv (2026-09-30 komplett umgebaut,**
-Vorgänger-Version mit `.lang-switch--mobile`-Doppelkopie und mittig
-schwebenden Social-Icons existiert nicht mehr): Leo fand die Hauptnav "zu
-voll" (damals 6 Punkte, seither ist "Home" als 7. dazugekommen, s. unten
-— und irgendwann noch "Unterricht" als 8., s. "Offene Punkte" weiter unten)
-und wollte die Sprachauswahl rechts neben die Social-Icons und die
-Hauptnav als linke, beim Scrollen mitwandernde "Marker-Galerie" statt
-einer horizontalen Leiste — **die Galerie sitzt inzwischen rechts, nicht
-links** (Leo hat das direkt im Anschluss korrigiert: "mache das menü auf
-die rechte seite"). Außerdem gibt es jetzt einen **"Home"-Punkt ganz oben**
-in jeder Nav-Liste (führt zu `#home`, dem `.hero`-Element auf index.html —
-per Klick auf Leo-Wunsch ergänzt: "ganz an den Anfang der Website"),
-**7 Punkte gesamt**: Home/Blog/Bio/Dates/Projects/Gear/Contact. Ergebnis —
-drei Breakpoints:
-
-- **`<800px` (mobil):** `.site-header .container` ist `display:flex;
-  justify-content:space-between` mit genau 2 sichtbaren Kindern —
-  `.logo` links, `.header-actions` (wrapt `.site-social` + `.lang-switch`)
-  rechts. `.site-nav` und `.side-rail` sind hier `display:none`.
-  Haupt-Navigation läuft über die bestehende `.mobile-nav` (fixe
-  Bottom-Bar, unverändert, 7 Items durch `.mobile-nav a { flex:1 }`
-  automatisch gleich verteilt — kein CSS-Fix nötig beim Hinzufügen eines
-  8. Punkts).
-- **`800–1099px` (schmales Desktop/Tablet, Fallback-Stufe):** zu schmal,
-  damit ein `position:fixed`-Rail neben dem zentrierten 960px-`.container`
-  Platz hat, ohne Seiteninhalt zu überlappen (bei ~800px hat der Container
-  praktisch keinen Außenabstand). Deshalb hier stattdessen die **alte
-  horizontale `.site-nav`-Leiste** als dritter Flex-Punkt zwischen `.logo`
-  und `.header-actions` (`.site-header .container` hat in dieser Stufe
-  3 sichtbare Kinder statt 2, `space-between` verteilt sie).
-- **`≥1100px`:** `.site-nav` versteckt sich, stattdessen erscheint
-  `.side-rail` — eine **fixe vertikale Leiste rechts am Viewport-Rand**
-  (`position:fixed; right:2rem; top:50%; transform:translateY(-50%)`),
-  eigenständiges `<nav>` außerhalb von `.site-header` (nicht Teil des
-  Headers, bleibt beim Scrollen stehen). Enthält dieselben Punkte wie
-  `.site-nav`/`.mobile-nav`, aber vertikal gestapelt in einer
-  `.side-rail-track`-Box mit halbtransparentem weißem Frosted-Glass-
-  Hintergrund (`rgba(255,255,255,0.85)` + `backdrop-filter:blur(6px)`,
-  **notwendig, nicht kosmetisch** — ohne Hintergrund sind die Labels auf
-  dunklen Foto-Hintergründen wie dem Hero-Bild unlesbar, das war der erste
-  Entwurf und musste korrigiert werden). Text ist rechtsbündig
-  (`.side-rail a { text-align:right }`), die dünne vertikale Linie
-  (`.side-rail-line`) und der gleitende Akzent-Balken
-  (`.side-rail-indicator`, 3px breit, 1.15rem hoch) sitzen dafür
-  **rechts** in der Box (`right:` statt `left:`, gespiegelt seit dem
-  Seitenwechsel) — das ist die "Marker-Galerie, die sich beim Scrollen
-  weiterbewegt".
-
-**Rail blendet sich aus (nur index.html, 2026-10-02):** `<nav class="side-rail
-side-rail--autohide">` ist beim Laden unsichtbar (`opacity:0`, Überblendung
-0.9 s, bleibt hit-testbar). `anchor-scroll.js` setzt bei jedem Scroll
-`.is-visible` und entfernt es `HIDE_DELAY_MS` (400 ms) nach dem letzten
-Scroll-Event; zusätzlich `.is-pointer-active` bei **jeder** Mausbewegung auf
-der Seite (Ort des Zeigers egal, kein Radius mehr — Leo-Wunsch), entfernt
-`POINTER_IDLE_MS` (1500 ms) nach Stillstand der Maus. `:hover` auf der Rail
-und `:focus-within` halten sie per CSS sichtbar. Test per synthetischem
-`mousemove` auf `window`; die Timer laufen auch in verborgener Pane.
-
-**Unterseiten (6 Projektseiten, Impressum, Datenschutz) haben gar keine
-`.side-rail` mehr** (2026-10-02, Leo: "Kein Menü auf den Unterseiten") — das
-`<nav>` ist dort aus dem HTML entfernt. Heißt: ab ≥1100px (`.site-nav`
-versteckt, Rail fehlt) gibt es auf Unterseiten keine Hauptnav, nur Logo +
-Zurück-Link; 800–1099px zeigt weiter `.site-nav`, <800px `.mobile-nav`.
-
-**Scrollspy + Rail-Balken, kontinuierlich statt sprunghaft (2026-10-02,
-auf Leos Wunsch: "beim Runterscrollen bewegt sich der Streifen langsam und
-proportional nach unten", "genau auf Höhe des Markers", "Streifen selbst
-bewegen als Navigation", "navigiert nicht exakt zum Marker"):**
-- **Balken-Position proportional zur Scrollposition:**
-  `anchor-scroll.js` berechnet pro Frame (`requestAnimationFrame`-gedrosselt,
-  **kein** CSS-`transition` mehr auf dem Balken — die Bewegung kommt direkt
-  vom Scrollen) die "Landing-Position" jeder Sektion (`absTop(sec) -
-  scroll-margin-top`, geklemmt auf das Seitenende). Zwischen zwei
-  Landing-Positionen wird der Balken linear zwischen den Mitten der beiden
-  Marker interpoliert (`railCentres()` = Link-Mitte relativ zur Oberkante
-  von `.side-rail-track`, per `getBoundingClientRect`). Das aktive Label
-  (`aria-current="location"`, auch in `.site-nav`/`.mobile-nav`) ist die
-  *nächstgelegene* Sektion (`t >= 0.5 ? i+1 : i`). Verifiziert: bei 0/25/50/
-  75/100 % Weg zwischen Bio und Dates steht der Balken exakt bei
-  0/0.25/0.5/0.75/1 des Marker-Abstands.
-- **Balken exakt auf Marker-Höhe:** `.side-rail-indicator` braucht
-  `top: 0` — ohne explizites `top` sitzt ein `position:absolute`-Element an
-  seiner statischen Position, also um das `padding-top` der Box (0.85rem)
-  zu tief; das war der Grund für "immer etwas unterhalb des Markers".
-  Gemessen: Abweichung Balkenmitte ↔ Link-Mitte ≤ 0.2px an allen Markern.
-- **Balken ziehbar (nur index.html):** `anchor-scroll.js` setzt
-  `.side-rail-track.is-draggable`; Pointer-Events (`pointerdown/move/up`
-  mit `setPointerCapture`) auf dem Balken, vergrößerte Trefferfläche per
-  `::before`. Beim Ziehen wird die Rail-Y-Position per Umkehrabbildung in
-  eine Scrollposition umgerechnet (`window.scrollTo({behavior:"instant"})`);
-  der Balken folgt über den normalen Scroll-Handler. Magnetzone ±6px um jede
-  Marker-Mitte, damit man beim Zielen exakt bündig landet. Unterseiten
-  haben keine Rail.
-- **Landung bündig unter dem Header:** `scroll-margin-top` von
-  `.home-section`/`.hero` ist jetzt `var(--header-h)` (= `--nav-height + 1px`
-  Border = 65px, vorher fest 80px → 15px vom vorherigen Abschnitt lugten
-  oben heraus). `anchor-scroll.js` liest den Offset aus dem Header
-  (`HEADER_OFFSET = header.offsetHeight`) bzw. aus dem berechneten
-  `scroll-margin-top`, **nie mehr hartkodiert** — Header-Höhe nur noch an
-  einer Stelle (CSS) ändern. `#contact` hat `min-height: calc(100vh -
-  var(--header-h))`, sonst endet die Seite vor der Landung und "Contact"
-  kann nicht bündig angefahren werden (leere Fläche unter dem Kontakt-Text
-  ist Absicht).
-- **Nachjustieren nach Seitenwechsel:** Nach Ankunft über `index.html#...`
-  wächst Inhalt oberhalb teils nach (Termine, Lazy-Bilder) und schiebt die
-  Sektion nach unten; `settle()` korrigiert 2.5 s lang per `scrollTo`,
-  solange der Nutzer nicht selbst scrollt (`userTookOver`).
-- **Test-Falle:** Ist die Browser-Pane verborgen (`document.visibilityState
-  === "hidden"`), läuft `requestAnimationFrame` nicht — Scrollspy-Tests
-  zeigen dann stale Zustände, kein Code-Fehler. Tab vorher mit `tabs_select`
-  nach vorn holen.
+Frühere Menü-Variante (Marker-Rail, bis 2026-10-02, Branch `menu-option-side-rail`): `docs/archiv-menu-rail.md`. Nur lesen, falls Leo zurückwechseln will.
 
 **"Home"-Punkt / `#home`:** `<section id="home" class="hero">` (statt nur
 `<section class="hero">`) — die Hero-Sektion selbst ist jetzt ein
@@ -448,195 +332,17 @@ würde ein Klick **alle** `[data-lightbox]`-Elemente der Seite gruppieren.
 `.discography` selbst trägt eigenes Margin (`.epk-covers` hat keins, weil
 es auch in `.epk-hero` steckt, das per Flex-`gap` spaced).
 
-**Cover-Making-of-Galerie** (Yamuna "The Making of the Album Cover",
-erstmals 2026-09-11 als bespoke `.process-grid`, seit 2026-09-23 auf Leos
-Wunsch ("die Galerie auch in einer Reihe, wie die andere Galerie")
-umgebaut): mischt Fotos und kurze, stumme Boomerang-Loop-Videos in einer
-**ganz normalen `.epk-gallery.epk-gallery--color`** (dieselbe Komponente
-wie jede Photos-Sektion — 2/4 Spalten responsiv, ab >4 Elementen
-automatisch `.epk-gallery--row` mit Pfeil-Nav, s. `gallery-nav.js`).
-**Kein eigenes `.process-grid` mehr.** Jedes Element ist ein
-`<figure class="process-item">` (nur `margin:0; min-width:0` — Letzteres
-nötig, sonst verzerrt ein enthaltenes `<video>` die Grid-Spaltenbreiten
-ungleich, klassischer CSS-Grid-Fallstrick bei Replaced Elements) mit
-`.cover-trigger` (Foto: `<img>`, Video: `<video autoplay muted loop
-playsinline poster="...">` — beide gleich gestylt via `.cover-trigger img`/
-`.cover-trigger video`) + `<figcaption class="process-caption">` für die
-Unterschrift.
+**Galerien, Lightbox, Videos:** Details in `docs/galerien.md` (Making-of-Galerie,
+weiches Scrollen mit `soft-scroll.js`, Lightbox schließen, Credits,
+Lightbox-Videos, Boomerang-Loops mit ffmpeg). Kurz: `soft-scroll.js` muss vor
+`gallery-nav.js`/`gear-slider.js` eingebunden sein; der Credit in der Lightbox
+kommt aus `data-credit` + `data-i18n-attr`.
 
-**Weiches Galerie-Scrollen (2026-10-04, Leo-Wunsch):** die Pfeil-Klicks der
-Foto-Reihen (`gallery-nav.js`, `.epk-gallery--row`) und der Gear-Galerie
-(`gear-slider.js`) nutzen NICHT das browsereigene `behavior:"smooth"`
-(kurz, ruckelig), sondern `assets/js/soft-scroll.js`:
-`window.softScrollBy(el, dx)`. **Technik FLIP, GPU-basiert** (Leo: „hängt ein
-bisschen“ — die erste Version setzte `scrollLeft` pro Frame per
-`requestAnimationFrame` im Hauptthread und stockte, sobald der Browser
-gleichzeitig große Fotos dekodierte): `scrollLeft` springt sofort aufs Ziel,
-jedes Kind bekommt aber ein `translate3d(delta,0,0)` und gleitet per
-CSS-Transition (850 ms, `cubic-bezier(.65,0,.35,1)`) zurück auf 0 — das
-läuft auf dem Compositor, unabhängig vom Hauptthread. Während der Fahrt ist
-`scroll-snap-type` kurz `none`; Aufräumen nach `DURATION+80 ms` per Timeout;
-`wheel`/`touchstart`/`pointerdown` räumen sofort auf (springt dann ans Ziel);
-`prefers-reduced-motion` = Sprung. Fallback auf natives `smooth`, falls
-`soft-scroll.js` fehlt. **`scroll-behavior:smooth` ist bei
-`.epk-gallery--row` entfernt.** Zusätzlich lädt/dekodiert `gear-slider.js`
-nach `load` (Idle) alle Gear-Bilder vor (`loading=eager` + `img.decode()`),
-damit der zweite Slide beim Gleiten nicht erst Bilder nachladen muss.
-`soft-scroll.js` muss VOR `gallery-nav.js`/`gear-slider.js` eingebunden sein
-(index.html + die 5 Seiten mit Foto-Reihen). **Test-Falle:** in der
-verborgenen Browser-Pane pausieren CSS-Transitions, solange die Pane nicht
-gezeichnet wird — erst einen `computer`-Screenshot machen, dann sofort
-`getComputedStyle(kind).transform` samplen. Und: Seiten ohne `?t=N` am
-`<script>` laufen im Tab oft mit der alten gecachten JS (hier: Loft Arts
-zeigte alte rAF-Version, bis `?t=` dran war). Die Lightbox-Wischer/Pfeile
-gleiten 520 ms mit `cubic-bezier(.45,0,.2,1)` (vorher 300 ms `ease`);
-`go()` ignoriert Klicks/Tasten, solange die Animation läuft
-(`animating`-Flag).
-
-**Lightbox schließen (2026-10-03, Leo-Wunsch):** außer per X, Esc, **Leertaste**
-(2026-10-04, `preventDefault`, damit die Seite nicht scrollt und ein fokussierter
-Trigger-Button nicht neu auslöst) oder Backdrop schließt **jeder Klick auf die schwarze Fläche** um Foto/Video —
-`lightbox.js` prüft `!e.target.closest(".lightbox-img, .lightbox-credit")`
-(die Wrapper `.lightbox-content/-stage/-slide` decken den Rand ab, ein
-reiner `target === overlay`-Test würde dort nicht greifen). Klick auf das
-Foto/Video selbst oder die Credit-Zeile (mit Link) schließt nicht; Pfeile
-haben ihre eigenen Handler. Gilt für alle Galerien und Video-Items.
-
-**Bild-/Video-Credit in der Lightbox = die Bildunterschrift selbst:** jeder
-Trigger bekommt zusätzlich `data-credit="<Fallback-Text>"
-data-i18n-attr="data-credit:<gleicher-i18n-key-wie-figcaption>"` — dadurch
-zeigt die Lightbox (`.lightbox-credit`) beim Anklicken dieselbe
-(sprachabhängige) Unterschrift, die auch unter dem Grid-Thumbnail steht.
-
-**Videos in der Lightbox (lightbox.js, erweitert 2026-09-23):** ein Trigger
-mit `data-lightbox="pfad/zum/video.mp4" data-lightbox-video
-data-lightbox-poster="pfad/zum/poster.jpg"` spielt beim Anklicken ein
-echtes `<video>` **nur im zentrierten Slide** ab (autoplay/muted/loop/
-playsinline) — die beiden Nachbar-Slides (links/rechts beim Swipen) zeigen
-immer nur `data-lightbox-poster` als normales `<img>`, nie ein zweites
-Video. So bleibt die bestehende Swipe-/Drag-Mechanik (die nur mit
-Bild-Slides rechnet) unverändert, und es autoplayt nie ein unsichtbares
-Video im Hintergrund. `close()` pausiert ein evtl. noch laufendes Video
-explizit. **Rückwärtskompatibel** — alle anderen Galerien setzen
-`data-lightbox-video` nie, verhalten sich exakt wie vorher (verifiziert:
-Yamuna-Pressefotos, Bänsch-Discography, Bänsch-Photos zeigen nach dem
-Umbau weiterhin nur `<img>`-Slides).
-
-**Boomerang-Loop-Technik:** Quellvideos (meist Handy-Clips, z.B.
-WhatsApp-Export mit Ton) werden mit ffmpeg vorwärts+rückwärts
-aneinandergehängt (`reverse`+`concat`-Filter), quadratisch
-zugeschnitten/skaliert und ohne Audiospur neu kodiert — mit `loop`-Attribut
-ergibt das einen nahtlosen Pingpong-Loop. Kommandozeile:
-```
-ffmpeg -i in.mp4 -filter_complex \
-  "[0:v]crop=w='min(iw,ih)':h='min(iw,ih)',scale=640:640,setsar=1,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0[out]" \
-  -map "[out]" -an -c:v libx264 -crf 26 -preset medium -pix_fmt yuv420p -movflags +faststart out.mp4
-```
-(ffmpeg-Binary s. "Bekannte Eigenheiten" unten). Rohe Quelldateien danach
-nach `Inbox/processed/` (gitignored, s. "Inbox").
-
-**Gear-Sektion (`#gear` in index.html, neu 2026-09-30):** Leo wollte eine
-Sektion für Marken/Ausrüstung, mit der er kooperiert (erster Eintrag:
-Vision Ears, In-Ear-Monitore) — als eigener Punkt im One-Pager, genau wie
-Blog/Bio/Dates/Projects/Contact (s. Architektur-Hinweis ganz oben in
-diesem Abschnitt), **Position 6 von 8 (Home/Blog/Bio/Dates/Projects/Gear/Lessons/Contact); seit 2026-11-05 steht Lessons zwischen Gear und Contact** (2026-09-30
-per Rückfrage zunächst ans Ende gesetzt, dann von Leo explizit vor
-Contact korrigiert: "gear soll als 5. punkt, vor kontakt, sein"). **Erster
-Entwurf war außerdem eine eigenständige `gear.html` mit eigenem
-Header/Nav-Link `gear.html`** — von Leo direkt korrigiert ("soll auch nur
-ein Marker auf dem One-Pager sein"); jetzt `gear.html` nur noch
-Redirect-Stub auf `index.html#gear` wie die anderen 5. Nav-Link auf allen
-Seiten mit echtem Header ist `index.html#gear` (bzw. auf index.html
-selbst nur `#gear`), **eingefügt zwischen Projects und Contact** +
-`nav.gear`-i18n-Key (auch auf impressum.html/datenschutz.html, dort wie
-die anderen Nav-Labels hartcodiert ohne `data-i18n`). die
-`.menu-panel`-Liste hat jetzt **8 Einträge** inkl. Home (Dropdown wächst
-automatisch, kein CSS-Fix nötig).
-`assets/js/anchor-scroll.js`: `spyIds`-Array ist
-`["home","blog","bio","dates","projects","gear","lessons","contact"]` — **die
-Reihenfolge in diesem Array muss immer exakt der DOM-Reihenfolge der
-Sektionen entsprechen** (die Landing-Positionen müssen aufsteigend sein,
-sonst bricht die Landing-Positions-Logik des Scrollspy. `index.html` lädt jetzt
-zusätzlich `assets/js/lightbox.js` (vorher nicht nötig, da die Homepage
-bis dahin keine Lightbox-Galerie hatte). Hintergrund-Alternierung dadurch
-`#gear` = weiß (5. Band), `#contact` = grau (6. Band, vorher weiß als
-5. Band) — bei künftigem Verschieben von Sektionen immer beide
-Hintergrundklassen der betroffenen Sektionen neu durchzählen, nicht nur
-die neue Sektion isoliert einfärben.
-
-**Vision-Ears-Logo (2026-10-03):** farbiges Wortmarken-Logo
-(`assets/images/visionears-logo.png`, 560 px breit, aus `VE Straight Colour/
-VE VE straight_2.png`, transparent → passt auf dem weißen `#gear`-Band,
-verlinkt auf vision-ears.de). **Es sitzt rechts neben dem Zitat, bündig mit
-dessen Oberkante** (Leo: erste Platzierung über der Überschrift gefiel nicht,
-dann "etwas höher und kleiner"): `<div class="gear-quote-row">` (Flex,
-`align-items:flex-start`, `space-between`) wrappt `.gear-quote` +
-`.brand-side` (rechts: nur das verlinkte `.brand-logo`, 150 px breit, Hover
-= leicht transparent; **ausschließlich der Logo-Link**, es gibt bewusst keinen
-zusätzlichen Text-Link `vision-ears.de` mehr, Leo hat ihn entfernt); unter 640 px stapelt es (Logo unter dem Zitat,
-120 px). Bewusst das eckige statt
-des runden Logos: Wortmarke bleibt klein lesbar, das Rund-Siegel hat
-winzigen Text ("CUSTOM IN-EARS"). Das Rund-Logo (`VE Round Colour/
-VE Round2.png`) liegt nur in Leos Downloads als Alternative. Das Zitat
-(`.gear-quote p`) ist 0.85rem, der Footer 0.75rem.
-
-**Gear als horizontale Galerie (2026-10-04, Leo-Wunsch):** die Marken-Blöcke
-stehen nicht mehr untereinander, sondern nebeneinander in
-`.gear-slider > #gear-slides.gear-slides` (Flex, `overflow-x:auto`,
-`scroll-snap-type:x mandatory`, Scrollbar versteckt — Wischen/Trackpad geht
-nativ). Jede Marke ist ein `.gear-slide` (100 % Breite, `position:relative`,
-**`padding: 0 4.5rem` auf beiden Seiten in jedem Slide** — damit das
-Inhaltsfeld überall exakt gleich breit/mittig sitzt, egal ob links, rechts
-oder beide Pfeile da sind; mobil 3 rem) = `.gear-slide-body` (der bisherige
-h3+Text+Galerie-Block) plus **absolut positioniertem** Pfeil-Balken
-(`right:0`/`left:0`, `top:0;bottom:0`): `.gear-toggle` (**gleiche Klassen/Optik wie die Kalender-Pfeile
-`.dates-toggle`**, nur hochkant: 3 rem breit, volle Slide-Höhe, Trennlinie,
-Chevron per `rotate(-90deg)` = nach rechts bzw. `90deg` = nach links). Der
-erste Slide (Vision Ears) hat rechts `.gear-toggle--next` und links einen
-**deaktivierten Platzhalter-Balken** (`.gear-toggle--start`; **spiegelbildlich
-sitzt am Ende des letzten Slides (Sonor) derselbe Platzhalter als
-`.gear-toggle--next.gear-toggle--end`** — lange Linie links im Balken + dasselbe
-Doppelstrich-Paar, gleiche Optik, `disabled`; Leo 2026-10-05: „die Linien am
-Anfang auch ans Ende“. Bei einer neuen Marke wandert der End-Platzhalter in
-den neuen letzten Slide und der bisher letzte bekommt einen echten
-`--next`-Balken). Beschreibung des Anfangs-Platzhalters (`.gear-toggle--start`: gleiche Position/
-Breite wie `--prev` auf dem nächsten Slide, `disabled`/`aria-hidden`/
-`tabindex=-1`, `pointer-events:none`, **mit** der langen Trennlinie rechts im
-Balken (`border-right`, wie bei `--prev`) und statt des Pfeils ein kurzer
-senkrechtes **Doppelstrich-Paar** `.gear-start-mark` (zwei 1-px-Striche, 4 px
-Abstand per `box-shadow:4px 0 0`, per `translateX(-2px)` im Balken
-zentriert), je 1.6 rem hoch (Höhe des Pfeil-Icons),
-**so schwach wie die lange Linie** (`--line`-Grau, gemessen identisch;
-Leo, 2026-10-04, nach mehreren Varianten: Strich, blasser Pfeil, blasser
-Strich ohne Linie, violetter Strich — zuletzt „schwächer, ungefähr so wie
-der lange Strich“)), der letzte
-(Sonor) links `.gear-toggle--prev`; **neue Marke = neuer `.gear-slide`**, der
-bisher letzte bekommt zusätzlich einen `--next`-Balken, der neue einen
-`--prev`. `assets/js/gear-slider.js` scrollt bei Klick auf
-`[data-gear-step]` um eine Streifenbreite (`scrollBy`, smooth). i18n:
-`gear.next`/`gear.prev` (aria-label der Balken). Alle Slides haben die Höhe
-des höchsten (Flex-Stretch) — der kürzere Block hat unten Leerraum. Der
-Eyebrow über "Gear" heißt jetzt **"Equipment"** (en/de; es "Equipamiento")
-statt "Endorsements"/"Kooperationen"/"Colaboraciones". `.gear-brand` gibt es
-nicht mehr.
-
-**Gear mobil (<640 px, eigenes Design, 2026-11-02):** die Desktop-Optik
-(Pfeil-Balken, Trennlinien, Doppelstrich-Platzhalter) ergibt auf dem Handy
-keinen Sinn und würde den Inhalt auf ~190 px quetschen. Deshalb unter 640 px:
-`.gear-toggle { display:none }`, Slides ohne Padding (volle Breite), und ein
-Umschalter `.gear-tabs` (zwei `.gear-tab`-Buttons „Vision Ears"/„Sonor",
-`data-gear-go="0|1"`, ab 640 px `display:none`) im Stil des Sprachumschalters/
-Dropdowns: Großbuchstaben, Letter-Spacing, aktive Marke (`aria-current="true"`)
-in `--accent-dark` mit Unterstrich, inaktive 55 % Deckkraft. Antippen gleitet
-per `softScrollBy` zum Slide, Wischen aktualisiert den aktiven Tab
-(`syncTabs()` in `gear-slider.js`). Zitat dort als weiche graue Karte
-(`--bg-soft`) statt Akzentstrich, Vision-Ears-Logo mittig **über** dem Zitat
-(`.gear-quote-row` dort `column-reverse`; die Regel steht im zweiten
-`@media (max-width:639px)`-Block weiter unten — nicht im ersten, sonst wird
-sie überschrieben).
-**Neue Marke:** zusätzlich einen `.gear-tab` mit passendem `data-gear-go`
-anhängen. Verworfene Alternative B (Marken untereinander, ohne Slider) ist
-als `#gear[data-mobile="stack"]` im CSS vorhanden, aber nicht aktiv.
+**Gear-Sektion (`#gear`):** Details in `docs/gear.md` (Aufbau, Slider mit
+Pfeil-Balken, eigene Mobil-Version, Logo, Fotos und Credits, neue Marke
+ergänzen). Kurz: je Marke ein `.gear-slide` (bisher Vision Ears und Sonor) plus
+mobil ein `.gear-tab`; keine eigene Seite; die Reihenfolge in `spyIds`
+(`anchor-scroll.js`) muss der DOM-Reihenfolge entsprechen.
 
 **Lessons-Sektion (`#lessons`, 2026-11-05):** Drum-Unterricht, Position
 zwischen Gear und Contact (Nav-Label EN "Lessons", DE "Unterricht", ES
@@ -655,107 +361,6 @@ verifiziert/bewusst weggelassen: Online-Unterricht, Ort, Preise, Niveau —
 Leo hat dazu nichts gesagt, nicht erfinden. **Neue Nav-Punkte** müssen in
 `.menu-panel` auf allen 9 Seiten + `spyIds` ergänzt werden (hier genauso
 gemacht; impressum/datenschutz hartcodiert deutsch ohne `data-i18n`).
-
-Sektionsaufbau (wie jede Homepage-Sektion): `.page-header` mit Eyebrow
-(`gear.eyebrow`, i18n) + `<h2>` "Gear" (`gear.heading`, i18n — auf
-Spanisch "Equipo", wie `nav.gear`). **Als erweiterbare Liste angelegt:**
-jede Marke kriegt einen eigenen `<h3>`-Block **als eigener `.gear-slide`**
-(s. "Gear als horizontale Galerie" oben; kein eigenes `.home-section`-Band,
-da Gear insgesamt eine einzelne Homepage-Sektion ist). Aktuell zwei Marken
-(Vision Ears, Sonor). Vision Ears: `<h3>Vision Ears Artist</h3>`
-(2026-09-30 — ursprünglich `<h3>Vision Ears</h3>` mit separatem
-Eyebrow-Badge "Vision Ears Artist" darüber, auf Leos Wunsch
-zusammengelegt: Badge raus, Markenname selbst heißt jetzt "Vision Ears
-Artist"), Intro-Satz (`gear.visionears.text`, i18n), Zitat
-(`.gear-quote`, neue CSS-Klasse — linker Akzent-Strich + kursiv, s.
-`style.css`) als **echtes, übersetztes** `gear.visionears.quote`
-(i18n in allen 3 Sprachen — das deutsche Original ist das tatsächliche,
-öffentlich auf vision-ears.de veröffentlichte Testimonial-Zitat, EN/ES
-sind Übersetzungen davon), Zitat-Footer ist nur noch `— Leo Asal`
-(2026-09-30 den vision-ears.de-Link dort entfernt — er stand direkt
-neben dem separaten `.project-link` weiter unten, war doppelt), 4 Fotos
-in einer `.epk-gallery.epk-gallery--color` (**in Farbe**, 2026-10-03 auf Leos
-Wunsch; ohne `--color` wären sie Graustufen; Standard-4-Spalten-Grid, kein
-inline-Override mehr — s. Foto-Herkunft unten), Link auf vision-ears.de
-nur über das Logo (s. u.). **Sonor-Vintage-Series-Block (2026-10-04):** zweiter Marken-Slide neben Vision
-Ears (`<h3>Sonor Vintage Series</h3>`), Satz `gear.sonor.text` (i18n, 3 Sprachen — bewusst nur
-"Leo spielt ein Sonor Vintage Series Schlagzeug in der Lackierung California
-Blue" (EN-Wortlaut von Leo vorgegeben), keine Endorsement-
-Behauptung, da Leo es als "mein Sonor Vintage Series" beschrieb), darunter
-eine normale `.epk-gallery.epk-gallery--color` mit 4 Fotos des grünen Kits
-(`assets/images/sonor-photo-1.jpg`–`-4.jpg`, aus iPhone-Originalen
-(Bild 2 = `IMG_8343`, Bild 3 = `IMG_8339`; Bild 1 seit 2026-10-05 die
-neue Aufnahme `IMG_8338.jpeg` (Draufsicht von links; Leo lieferte sie am
-selben Tag in drei Fassungen nach, aktuell ist die dritte/hellste, `…-v3` in
-`Inbox/processed/`; nicht zu verwechseln mit dem gleichnamigen alten
-`IMG_8338`); im HTML hängt `?v=2` an `sonor-photo-1.jpg`, damit Browser die
-ersetzte Datei neu laden); **Bild 4 ist das
-beschriftete Setup-Foto** (`setup-beschriftet-dunkel.jpg`, Draufsicht mit
-weißen Beschriftungsboxen je Trommel/Becken, 2000×1500 q85; seit 2026-10-05
-in der finalen Fassung mit allen Modellnamen, kein „[Modell folgt]“ mehr) 4032×3024 auf 1600×1200 skaliert, JPEG q82;
-Grid zeigt sie quadratisch zugeschnitten, die Lightbox das volle 4:3-Bild).
-Die Galerie hat seit 2026-10-05 **8 Einträge**, bewusst als **normales
-4-Spalten-Raster in zwei Reihen** (alle sichtbar; eine seitlich scrollende
-`.epk-gallery--row` mit Pfeilen versteckte die neuen Bilder — Leo: „ich sehe
-die neuen Fotos und Video nicht“; `gallery-nav.js` ist deshalb in index.html
-**nicht** geladen): Bild 5 = `IMG_8365` (türkises Kit von oben), 6 =
-`IMG_8367` (Kit auf der Bühne), 7 = `SE2_9504` (Live-Foto von Leo,
-6000×4000 → 1600×1067, Vorschau `object-position:65% 50%`; **Fotograf: Simon
-Engelbert**, Credit „© Simon Engelbert“ → instagram.com/simon.engelbert.photo
-als `data-credit`/`-name`/`-url` direkt am Trigger-Button, erscheint in der
-Lightbox), 8 = **Video** `IMG_8368.MOV` →
-`sonor-video.mp4` (**Boomerang vorwärts+rückwärts, ohne Ton**, 960×720, 15 s,
-CRF 29; **Anfang 0,8 s abgeschnitten** (`-ss 0.8` vor dem Input, dort lief
-eine Person durchs Bild), **1,2× Geschwindigkeit fest ins Video gerechnet**
-(`setpts=PTS/1.2,fps=30`, nicht per `playbackRate` — gilt so auch in der
-Lightbox), Ergebnis 11,3 s / 2,1 MB; Poster
-`sonor-video-poster.jpg` bei 1,2 s des Originals; im HTML hängt `?v=3` an der
-Video-URL, damit Browser die ersetzte Datei neu laden). Videos im
-Thumbnail-Raster nutzen das Yamuna-Making-of-Muster (`data-lightbox-video`,
-`data-lightbox-poster`), aber ohne `autoplay`: `<video src=… preload="none"
-data-play-when-visible muted loop playsinline>` zeigt das Poster, lädt beim
-Seitenaufruf nichts, und `gear-slider.js` ruft `play()` per
-IntersectionObserver, sobald es sichtbar ist. **Kein Leer-Bild vor dem Video (2026-11-02):** das Grid-`<video>` hat das Poster
-zusätzlich als `background` (inline), und `lightbox.js` setzt auf dem
-Lightbox-`<video>` `poster` + `background` + `preload=auto` — sonst zeigte ein
-noch nicht ladendes Video kurz eine leere Fläche. **Fallen:** (1) Autoplay in
-einem verdeckten Slide oder `preload="metadata"` ließ das Thumbnail blank;
-(2) der Browser pausiert das Video mitten in der Wechsel-Animation sofort
-wieder (`AbortError`, „nicht sichtbar“) — deshalb Neustart per
-`pause`-Listener und 1 s nach jedem Slide-Wechsel (`playVisible()`);
-(3) Test-Tab/Besucher können alte gecachte `gear-slider.js` haben (Pages:
-`cache-control: max-age=600`) — das Video bleibt dann ein Standbild, ist aber
-per Klick in der Lightbox abspielbar. Die übrigen Sonor-Fotos haben keinen Credit (Leos eigene Fotos). Vorschau von Bild 3 hat inline
-`object-position:25% 50%`, damit das Set im quadratischen Ausschnitt mittig
-sitzt (Leo: „weiter in die Mitte, also nach rechts“); die Lightbox zeigt
-weiter das volle Bild. Originale in
-`Inbox/processed/`. **Neue Marke ergänzen:** neuen `.gear-slide` hinter
-Sonor anhängen (h3 + Text + Galerie im `.gear-slide-body`), den End-
-Platzhalter (`.gear-toggle--end`) aus Sonor in den neuen letzten Slide
-verschieben, Sonor bekommt dafür einen echten `.gear-toggle--next`
-(`data-gear-step="1"`, `data-i18n-attr="aria-label:gear.next"`), der neue
-Slide einen echten `.gear-toggle--prev` (`data-gear-step="-1"`); i18n-Texte in
-allen drei JSONs.
-
-Fotos (`assets/images/visionears-photo-1.jpg` bis `-4.jpg`, seit
-2026-09-30): ursprünglich 2 von Instagram gezogene 640×640-Crops (s.
-Git-Historie/CHANGELOG), dann von Leo durch 4 echte, hochauflösende
-Fotos aus der Inbox ersetzt (Originaldateien: `medium_Leo_Asal_c_
-Christian_Nordstroem_...png`, `SJM2023-C15-RuedigerBaldauf-017.jpg`,
-`SJM2023-C5-MichaelManson-021.jpg`/`-022.jpg` — Smooth-Jazz-Festival-
-Livefotos, alle mit sichtbarem In-Ear). Die beiden `SJM2023-C5-*`-Fotos
-sind Querformat (1800×1200) und wurden mit PIL auf ein zentriertes
-1200×1200-Quadrat zugeschnitten (Leo leicht rechts der Mitte im Original,
-daher Crop-Box `x=[350,1550]` statt striktem Mittig-Crop), die anderen
-beiden waren schon quadratisch. Weil jetzt 4 statt 2 Bilder da sind, ist
-der frühere `.epk-gallery`-Sonderfall (`style="grid-template-columns:
-repeat(2,1fr);max-width:32rem"`, s.o.) wieder entfernt — die Standard-
-4-Spalten-Grid passt jetzt exakt. Credit `data-credit-name`/`-url` auf
-"Christian Nordström" / `https://www.smoothjazzphoto.com` umgestellt
-(vorher `@smoothjazzphoto`-Instagram-Handle) — der Name steht auch als
-sichtbares Wasserzeichen in den Originalfotos. Die alten 2
-Instagram-Crops wurden von der Seite entfernt (Leo: "die alten beiden
-Fotos kannst du dann löschen").
 
 ## i18n (EN/DE/ES)
 
@@ -792,8 +397,8 @@ Kurz:
 - Reine Kalenderpflege braucht **keinen** Git-Commit hier (der Workflow
   committet `dates.json`/`dates.ics` selbst). Nur das private Playbook
   lokal aktualisieren.
-- Läuft zusätzlich 1×/Woche automatisch (`leoasal-calendar-weekly-sync`),
-  dieser Task bleibt bestehen.
+- Läuft zusätzlich monatlich automatisch (`leoasal-calendar-weekly-sync`,
+  am 1. um 17:00; der Name ist alt, Leo will es so), dieser Task bleibt bestehen.
 
 ## Kalender-Sync (Apple Calendar → dates.html)
 
@@ -804,11 +409,10 @@ Kurz:
 - `.github/workflows/sync-calendar.yml` läuft **1x/Woche, freitags ~17:30
   CEST/16:30 CET (15:30 UTC fix im Cron, daher der DST-Versatz)** + manuell
   auslösbar (`gh workflow run sync-calendar.yml` oder im Actions-Tab). Der
-  lokale `leoasal-calendar-weekly-sync`-Task (Freitags 17:00 lokal, siehe
-  `Website Kalender/leoasal-calendar-handoff.md`) triggert diesen Workflow
-  nach jedem Durchlauf ohnehin selbst per `workflow_dispatch`; der
-  Wochen-Cron hier ist nur der Fallback, falls die Claude-App an dem Tag
-  nicht offen war.
+  lokale `leoasal-calendar-weekly-sync`-Task (monatlich am 1., 17:00 lokal,
+  siehe `Website Kalender/leoasal-calendar-handoff.md`) triggert diesen
+  Workflow nach jedem Durchlauf selbst per `workflow_dispatch`. Der
+  Wochen-Cron hier überträgt Änderungen an „WEBSITE TERMINE“ auch dazwischen.
 - `scripts/sync-calendar.js` parst das ics, schreibt `data/dates.json`:
   `{ title, location, start (ISO), allDay (bool), url }`. `url` kommt primär
   aus dem **URL-Feld** des Kalendereintrags (ics-Property `URL:`), Fallback:
@@ -903,7 +507,7 @@ Fans können den Kalender abonnieren, ohne dass Leos private iCloud-Feed-URL
   Uhrzeit, 1 Tag für ganztägige Termine (`addHoursToDateTimeDigits`/
   `addDaysToDateDigits`, reine Wall-Clock-Arithmetik via `Date.UTC`, absichtlich
   zeitzonen-unabhängig von der Umgebung, in der das Skript läuft).
-- Frontend: `dates.html` hat einen "Subscribe to this calendar"-Link
+- Frontend: die `#dates`-Sektion in `index.html` hat einen "Subscribe to this calendar"-Link
   (`webcal://leoasal.com/data/dates.ics` — funktioniert direkt in Apple
   Calendar/Outlook) plus einen kleinen Hinweistext für Google Calendar
   (das braucht "Einstellungen → Kalender hinzufügen → Per URL" mit der
@@ -912,15 +516,15 @@ Fans können den Kalender abonnieren, ohne dass Leos private iCloud-Feed-URL
   für sichtbaren Abstand zum letzten Termin) — bewusst nicht oben.
 - GitHub Pages liefert `.ics`-Dateien automatisch mit
   `Content-Type: text/calendar` — kein Workaround nötig.
-- Lokal ohne Node lässt sich der echte Sync nicht testen (s.u.) — lieber
-  gleich den Workflow triggern statt lokal nachzubauen.
+- Der echte Sync lässt sich lokal nicht testen (braucht das Secret) — den
+  Workflow triggern statt lokal nachzubauen.
 
 ## Rechtliches: Cookie-Banner / YouTube-Embeds
 
 Es gibt **bewusst keinen Cookie-Banner**. Die Seite setzt keine Cookies,
 lädt keine Fonts/Gravatar extern, hat kein Tracking/Analytics/Werbung — dafür
 ist kein Banner nötig. Einzige Grauzone: die YouTube-Embeds (`youtube-nocookie.com`)
-auf Yamuna/Jakob-Manz/Jakob-Bänsch/Härtel-Asal-Duo/Loft-Arts übertragen beim
+auf der Startseite und auf Yamuna/Jakob-Manz/Jakob-Bänsch/Härtel-Asal-Duo/Ketzberg/Loft-Arts übertragen beim
 Laden trotzdem die Besucher-IP an Google, auch ohne Klick auf Play. In der
 Datenschutzerklärung ist das offengelegt (siehe `datenschutz.html`). Leo wurde
 explizit die sicherere "Klick-zum-Laden"-Variante (Vorschaubild statt Auto-Embed)
@@ -958,10 +562,7 @@ statt iframe zeigen, iframe erst per Klick nachladen.
   `getComputedStyle(…).transform` samplen. Screenshots können nach
   Lazy-Image-Layoutverschiebungen auf `#contact`/Footer landen → vor jedem
   Screenshot nochmal `scrollTo` auf das Ziel.
-- **Zwei lokale Preview-Server/Worktrees:** `git worktree` unter
-  `../leoasal-website-dropdown` (Branch `menu-option-dropdown`, Port 5179) ist
-  ein Überbleibsel der Menü-Variantenprüfung und nicht mehr nötig; nur
-  `localhost:5178` (dieses Verzeichnis) ist maßgeblich.
+- **Lokale Vorschau:** maßgeblich ist `localhost:5178` in diesem Verzeichnis.
 - **Verborgene Browser-Pane = kein `requestAnimationFrame`:** ist
   `document.visibilityState === "hidden"`, laufen rAF-basierte Handler
   (Scrollspy) nicht — Tests zeigen dann stale Zustände, kein
