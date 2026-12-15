@@ -5,6 +5,18 @@ Aktueller Zustand/Architektur steht in `CLAUDE.md`, nicht hier.
 
 ## Erledigt (chronologisch, neueste zuerst)
 
+- **Termine: Ländercode und Stadt im Titel (2026-12-02).** Alle 74 Termine ab
+  1.1.2026 (auch kommende) heißen jetzt `… @ Venue, Stadt (CC)`; bei 21 Titeln
+  ohne Stadt wurde sie ergänzt (z. B. „@ LOFT, Köln (DE)“), „Mühlheim“ zu
+  „Mülheim“ korrigiert. Das Location-Feld blieb unverändert (zuerst war der Code
+  fälschlich dort eingetragen, danach aus dem Backup zurückgesetzt). Ohne Code
+  bewusst: drei Termine ohne Ort, Rhine Cruise, ProSieben. Zwei Shows am
+  13.1.2027 (Jamboree, Barcelona) sind echt, kein Duplikat. Weitere
+  Kalenderregeln aus dieser Zeit: unbekannte Uhrzeit → ganztägig; bei
+  Smooth-Jazz-Festivals konkrete Einzelkonzerte (Vienna-Konzerte eingetragen);
+  TV total „Das Quiz“ (4.11.) auf ProSieben. Mehrere Deploys nötig, einer
+  scheiterte an einem GitHub-Fehler (neu gestartet).
+
 - **Doku aufgeräumt, nicht mehr auf der Live-Seite (2026-12-12).** `deploy-pages.yml`
   entfernt `*.md` und `docs/` vor dem Hochladen (`leoasal.com/CLAUDE.md` war
   abrufbar). `CLAUDE.md` gekürzt: Menü-Archiv, Galerien/Lightbox und Gear nach

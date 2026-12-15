@@ -394,6 +394,14 @@ Kurz:
   s. "Kalender-Sync" unten für die Pipeline) und live gegenchecken.
 - **Nie raten:** unbekannte Gig-Cluster, zwei verschiedene Bands am selben
   Tag, verschwundene Quelltermine → überspringen und Leo berichten.
+- **Titelformat (Leo, 2026-12-02):** `Projekt @ Venue, Stadt (CC)`, am Ende der
+  ISO-Ländercode in Klammern (`DE`, `ES`, `AT` …), Stadt immer dabei. Das
+  Location-Feld bleibt unverändert (Venue + Adresse mit ausgeschriebenem Land,
+  kein Code); TV-Termine (ProSieben) ohne Code. **Unbekannte Uhrzeit** → als
+  ganztägiger Termin anlegen, nie schätzen (auf der Website erscheint dann keine
+  Zeit). **Smooth-Jazz-Festivals:** konkrete Einzelkonzerte eintragen, ein
+  Wochenblock ist nur Platzhalter, bis sie bekannt sind. Einzelheiten im
+  privaten Playbook.
 - Reine Kalenderpflege braucht **keinen** Git-Commit hier (der Workflow
   committet `dates.json`/`dates.ics` selbst). Nur das private Playbook
   lokal aktualisieren.
@@ -664,5 +672,8 @@ verarbeitet — Bild-Resize-Parameter, Video-Encoding-Optionen etc.).
 
 ## Offene Punkte / mögliche nächste Schritte
 
-Keine offenen Punkte vermerkt. (Der früher hier geführte Nav-Punkt "Unterricht"
-ist seit 2026-11-05 umgesetzt, s. "Lessons-Sektion".)
+- Kalender: drei Bänsch-Termine ohne Ort (Dortmund 28.2., Pforzheim 8.6., Basel
+  11.6.2026) und die Smooth Jazz Rhine Cruise (mehrere Länder) haben noch keinen
+  Ländercode im Titel; warten auf Angaben von Leo.
+- Lessons: Online-Unterricht, Ort, Preise, Niveau sind bewusst nicht im Text,
+  bis Leo sie nennt.

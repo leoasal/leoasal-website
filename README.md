@@ -7,7 +7,7 @@ die frühere WordPress/Elementor-Seite, live seit 2026-08-06.
 ## Setup / Lokal starten
 
 ```bash
-cd leoasal-website
+cd ~/Documents/Admin/leoasal-website
 python3 -m http.server 5173
 ```
 Dann [http://localhost:5173](http://localhost:5173) öffnen — nicht per
@@ -95,7 +95,7 @@ jeweiligen Schlüssel bearbeiten (immer in allen drei Dateien).
 
 Die Termine unter „Dates" kommen aus Leos privatem iCloud-Kalender
 „Website Termine" — ein GitHub-Actions-Workflow synchronisiert sie
-automatisch (1×/Woche + manuell). Die Pipeline-Technik steht in
+automatisch (monatlich durch die lokale Pflege-Aufgabe, freitags als Fallback, jederzeit manuell auslösbar). Termintitel folgen dem Muster `Projekt @ Venue, Stadt (DE)`. Die Pipeline-Technik steht in
 `CLAUDE.md`; die private Playbook-Datei für die inhaltliche Kalenderpflege
 (welche Termine übernommen werden, bekannte Ausnahmen) ist nicht Teil
 dieses öffentlichen Repos.
