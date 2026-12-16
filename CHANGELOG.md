@@ -5,6 +5,10 @@ Aktueller Zustand/Architektur steht in `CLAUDE.md`, nicht hier.
 
 ## Erledigt (chronologisch, neueste zuerst)
 
+- **Blog: Drumcams Rüdiger Baldauf Trumpet Night (2026-12-16).** Neuer Eintrag
+  oben im Blog mit „Groove Connection“ (sichtbar ab 19.12.2026 0:00) und „Funky
+  No. 5“ (ab 21.12.2026 0:00), passend zu den geplanten YouTube-Starts.
+  Zeitschaltung über `data-release` + `assets/js/release.js`.
 - **Termine: Ländercode und Stadt im Titel (2026-12-02).** Alle 74 Termine ab
   1.1.2026 (auch kommende) heißen jetzt `… @ Venue, Stadt (CC)`; bei 21 Titeln
   ohne Stadt wurde sie ergänzt (z. B. „@ LOFT, Köln (DE)“), „Mühlheim“ zu

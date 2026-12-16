@@ -149,6 +149,10 @@ index.html                    Startseite: Hero (Foto + Name), danach direkt im A
                                Artikel-Titel sind hier `h3` (`clamp(1.4rem,3vw,1.75rem)`,
                                eigene Größe da globales h3 nur 1.2rem wäre). Neue
                                Blog-Einträge oben in der `#blog`-Sektion einfügen.
+                               Zeitgesteuerte Einträge: `data-release="<ISO-Zeit>"`
+                               + `hidden` am Element, iframes mit `data-src` statt
+                               `src`, `assets/js/release.js` nach dem Eintrag laden
+                               (prüft nur beim Seitenaufruf, clientseitig).
                                ACHTUNG: dadurch lädt die Startseite 2 youtube-nocookie-
                                iframes beim Laden. Nav zeigt per Scrollspy
                                (`assets/js/anchor-scroll.js`) an, in welcher Sektion man
