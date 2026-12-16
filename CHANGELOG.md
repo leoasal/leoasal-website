@@ -5,6 +5,9 @@ Aktueller Zustand/Architektur steht in `CLAUDE.md`, nicht hier.
 
 ## Erledigt (chronologisch, neueste zuerst)
 
+- **Blog: Daten-Rennen Musikformate USA (2026-12-16).** Neuer Eintrag mit dem
+  YouTube-Video `ZxzGn_ccEfU` (Musik YAMUNA), EN/DE/ES, sichtbar ab 17.12.2026
+  15:00 (MEZ) zum geplanten YouTube-Start.
 - **Blog: Drumcams Rüdiger Baldauf Trumpet Night (2026-12-16).** Neuer Eintrag
   oben im Blog mit „Groove Connection“ (sichtbar ab 19.12.2026 0:00) und „Funky
   No. 5“ (ab 21.12.2026 0:00), passend zu den geplanten YouTube-Starts.
