@@ -5,6 +5,8 @@ Aktueller Zustand/Architektur steht in `CLAUDE.md`, nicht hier.
 
 ## Erledigt (chronologisch, neueste zuerst)
 
+- **Blog (2026-12-17):** Drumcam „Funky No. 5“ heißt jetzt „Drum Solo“
+  (Videotitel in `index.html`; YouTube-ID unverändert).
 - **Blog: Daten-Rennen Musikformate USA (2026-12-16).** Neuer Eintrag mit dem
   YouTube-Video `ZxzGn_ccEfU` (Musik YAMUNA), EN/DE/ES, sichtbar ab 17.12.2026
   15:00 (MEZ) zum geplanten YouTube-Start.
