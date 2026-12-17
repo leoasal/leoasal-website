@@ -5,6 +5,9 @@ Aktueller Zustand/Architektur steht in `CLAUDE.md`, nicht hier.
 
 ## Erledigt (chronologisch, neueste zuerst)
 
+- **YouTube-Symbol im Header (2026-12-17):** Auf allen 9 Seiten mit
+  Social-Icons, nach Facebook; Link über die Kanal-ID (bleibt bei
+  Handle-Wechsel gültig).
 - **Blog (2026-12-17):** Drumcam „Funky No. 5“ heißt jetzt „Drum Solo“
   (Videotitel in `index.html`; YouTube-ID unverändert).
 - **Blog: Daten-Rennen Musikformate USA (2026-12-16).** Neuer Eintrag mit dem
