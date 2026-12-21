@@ -5,6 +5,10 @@ Aktueller Zustand/Architektur steht in `CLAUDE.md`, nicht hier.
 
 ## Erledigt (chronologisch, neueste zuerst)
 
+- **Blog: ein Post „Neue Videos“ (2026-12-21).** Jazzopen-Videos (Jakob Manz)
+  und YAMUNA-Album-Eintrag entfernt; Drum Solo, Drum Cam mit Jakob Manz (Titel
+  laut YouTube) und Daten-Rennen in einem Post (EN/DE/ES). Alter Stand im
+  Git-Log (`a4ec8a5`).
 - **YouTube-Symbol im Header (2026-12-17):** Auf allen 9 Seiten mit
   Social-Icons, nach Facebook; Link über die Kanal-ID (bleibt bei
   Handle-Wechsel gültig).

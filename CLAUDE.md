@@ -141,19 +141,18 @@ index.html                    Startseite: Hero (Foto + Name), danach direkt im A
                                h1-Größe (`.home-section .page-header h2`,
                                `clamp(2rem,5.5vw,3.2rem)`) — Leo fand die h1-Größe der
                                alten Einzelseiten schön, aber beim Scrollen durch mehrere
-                               Sektionen hintereinander zu groß. Blog-Sektion: die 2
-                               `.blog-post`-Artikel (YAMUNA-Album — Front- UND Back-Cover
-                               nebeneinander in `.blog-post-covers`, beide verlinken auf
-                               yamuna.html + "Jakob Manz Project @ Jazzopen Stuttgart" mit
-                               2 Videos),
+                               Sektionen hintereinander zu groß. Blog-Sektion: ein `.blog-post`
+                               „New videos“ (`blog.videos.heading`) mit YouTube-Embeds im
+                               `.video-grid`, neuestes zuerst.
                                Artikel-Titel sind hier `h3` (`clamp(1.4rem,3vw,1.75rem)`,
                                eigene Größe da globales h3 nur 1.2rem wäre). Neue
                                Blog-Einträge oben in der `#blog`-Sektion einfügen.
                                Zeitgesteuerte Einträge: `data-release="<ISO-Zeit>"`
                                + `hidden` am Element, iframes mit `data-src` statt
-                               `src`, `assets/js/release.js` nach dem Eintrag laden
+                               `src`, `assets/js/release.js` nach dem Eintrag laden (derzeit
+                               nirgends eingebunden)
                                (prüft nur beim Seitenaufruf, clientseitig).
-                               ACHTUNG: dadurch lädt die Startseite 2 youtube-nocookie-
+                               ACHTUNG: dadurch lädt die Startseite 3 youtube-nocookie-
                                iframes beim Laden. Nav zeigt per Scrollspy
                                (`assets/js/anchor-scroll.js`) an, in welcher Sektion man
                                gerade ist (`aria-current="location"` auf dem Nav-Link)
