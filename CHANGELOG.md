@@ -5,7 +5,7 @@ Aktueller Zustand/Architektur steht in `CLAUDE.md`, nicht hier.
 
 ## Erledigt (chronologisch, neueste zuerst)
 
-- **Dritter Begriff im Hero (2026-12-30):** „Educator“ / „Pädagoge“ / „Profesor“,
+- **Dritter Begriff im Hero (2026-12-30):** „Educator“ / „Lehrer“ / „Profesor“,
   auch in der Meta-Beschreibung der Startseite. Spanisch durchgehend „batería“
   statt „baterista“ (Spanien).
 - **Kleine Korrekturen nach Codex-Review (2026-12-30):** Lightbox ist als Dialog

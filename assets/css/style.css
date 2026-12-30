@@ -359,7 +359,7 @@ p { margin: 0 0 1em; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10,10,10,0.05) 0%, rgba(10,10,10,0.75) 90%);
+  background: linear-gradient(180deg, rgba(10,10,10,0.05) 0%, rgba(10,10,10,0.2) 55%, rgba(10,10,10,0.86) 92%);
 }
 
 .hero-content {
@@ -376,7 +376,9 @@ p { margin: 0 0 1em; }
 }
 
 .hero-content .eyebrow {
-  color: var(--accent);
+  color: #fff;
+  font-size: 0.92rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.85), 0 0 14px rgba(0,0,0,0.6);
   display: block;
   margin-bottom: 0.75em;
 }
@@ -385,6 +387,19 @@ p { margin: 0 0 1em; }
   max-width: 40em;
   font-size: 1.05rem;
   color: #f0eff5;
+}
+
+@media (max-width: 479px) {
+  .hero-content .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-content .eyebrow {
+    letter-spacing: 0.04em;
+  }
 }
 
 @media (min-width: 800px) {
