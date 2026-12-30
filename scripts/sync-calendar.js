@@ -38,7 +38,7 @@ async function main() {
 
   // Keep past events too (the site shows them in a collapsed "Previous
   // dates" section) — only drop entries with no parseable start at all.
-  const cleaned = events
+  const cleaned = dedupeEvents(events)
     .filter((e) => e.start)
     .sort((a, b) => new Date(a.start) - new Date(b.start))
     .map((e) => {
@@ -71,6 +71,18 @@ async function main() {
   });
   fs.writeFileSync(OUTPUT_ICS_PATH, buildIcs(upcomingForIcs));
   console.log(`Wrote ${upcomingForIcs.length} upcoming event(s) to ${OUTPUT_ICS_PATH}`);
+}
+
+// The same gig is sometimes in the calendar twice (same title and start).
+// Keep one, preferring the entry that carries a URL.
+function dedupeEvents(events) {
+  const byKey = new Map();
+  events.forEach((e) => {
+    const key = `${e.title}|${e.start}`;
+    const seen = byKey.get(key);
+    if (!seen || (!seen.url && e.url)) byKey.set(key, e);
+  });
+  return Array.from(byKey.values());
 }
 
 function buildIcs(events) {

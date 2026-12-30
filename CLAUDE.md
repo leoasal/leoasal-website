@@ -378,6 +378,8 @@ gemacht; impressum/datenschutz hartcodiert deutsch ohne `data-i18n`).
   `data-i18n`/innerHTML) — nötig, damit dynamisch eingefügte Elemente wie
   das Location-Icon ein übersetztes `aria-label` bekommen.
 - Neuen Text immer in **allen drei** JSON-Dateien ergänzen, nicht nur Englisch.
+- Jede Projektseite hat eine Meta-Beschreibung (`head.<projekt>.description`);
+  bei neuen Projektseiten mit anlegen.
 
 ## Kalenderpflege (Website Termine) — zweiter Aufgabenbereich
 
@@ -451,6 +453,8 @@ Kurz:
   Liste komplett versteckt, wenn keine vergangenen Termine da sind. Der
   öffentliche `dates.ics`-Abo-Feed bleibt bewusst nur-zukünftig gefiltert
   (niemand will hunderte vergangene Konzerte in seiner Kalender-App).
+- **Doppelte Einträge** (gleicher Titel + Start) entfernt `dedupeEvents()`;
+  bevorzugt bleibt der Eintrag mit URL.
 - `dates.json` wird **nur vom Workflow verwaltet** — nicht von Hand
   reinschreiben und committen (außer kurz zum lokalen Testen, danach
   zurücksetzen).

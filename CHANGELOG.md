@@ -5,6 +5,12 @@ Aktueller Zustand/Architektur steht in `CLAUDE.md`, nicht hier.
 
 ## Erledigt (chronologisch, neueste zuerst)
 
+- **Kleine Korrekturen nach Codex-Review (2026-12-30):** Lightbox ist als Dialog
+  ausgezeichnet (Fokus bleibt darin und geht danach zurück); Gear-Umschalter ohne
+  halbe Tab-Rollen; Meta-Beschreibungen für die 6 Projektseiten (EN/DE/ES);
+  „Erreich mich“ → „Schreib mir“; `sync-calendar.js` entfernt doppelte Termine
+  (gleicher Titel + Start, Eintrag mit URL gewinnt). Bewusst nicht: eigene URLs
+  je Sprache.
 - **Blog: ein Post „Neue Videos“ (2026-12-21).** Jazzopen-Videos (Jakob Manz)
   und YAMUNA-Album-Eintrag entfernt; Drum Solo, Drum Cam mit Jakob Manz (Titel
   laut YouTube) und Daten-Rennen in einem Post (EN/DE/ES). Alter Stand im

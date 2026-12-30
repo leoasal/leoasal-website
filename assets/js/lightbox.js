@@ -1,5 +1,6 @@
 (function () {
   var overlay = null;
+  var opener = null;
   var items = [];
   var index = 0;
   var ANIM_MS = 520;
@@ -16,6 +17,9 @@
     if (overlay) return overlay;
     overlay = document.createElement("div");
     overlay.className = "lightbox-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Image viewer");
     overlay.innerHTML =
       '<button type="button" class="lightbox-close" aria-label="Close">&times;</button>' +
       '<button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous image">' +
@@ -57,6 +61,7 @@
     document.addEventListener("keydown", function (e) {
       if (!overlay.classList.contains("is-open")) return;
       if (e.key === "Escape") close();
+      if (e.key === "Tab") keepFocusInside(e);
       if (e.key === " " || e.key === "Spacebar") {
         // Space closes; keep it from scrolling the page or re-pressing a focused button.
         e.preventDefault();
@@ -123,6 +128,20 @@
     });
 
     return overlay;
+  }
+
+  // Keyboard focus must not wander to the page behind the open dialog.
+  function keepFocusInside(e) {
+    var focusable = Array.prototype.filter.call(
+      overlay.querySelectorAll("button, a[href]"),
+      function (el) { return el.offsetParent !== null || el.getClientRects().length > 0; }
+    );
+    if (!focusable.length) return;
+    var pos = focusable.indexOf(document.activeElement);
+    var next = e.shiftKey ? pos - 1 : pos + 1;
+    if (pos === -1) next = 0;
+    e.preventDefault();
+    focusable[(next + focusable.length) % focusable.length].focus();
   }
 
   function settleTo(targetPercent, step) {
@@ -250,6 +269,8 @@
     renderSlides();
     ov.classList.add("is-open");
     document.body.style.overflow = "hidden";
+    opener = trigger;
+    ov.querySelector(".lightbox-close").focus({ preventScroll: true });
   }
 
   function close() {
@@ -261,6 +282,8 @@
     if (items[index]) {
       items[index].scrollIntoView({ block: "nearest", inline: "nearest" });
     }
+    // Hand focus back to where the visitor was.
+    if (opener && opener.focus) opener.focus({ preventScroll: true });
   }
 
   document.addEventListener("click", function (e) {

@@ -58,19 +58,29 @@
   "project.releasesHeading": "Veröffentlichungen",
 
   "head.loftarts.title": "Loft Arts – Leo Asal",
+
+  "head.loftarts.description": "Leo Asal als Schlagzeuger und Musical Director in Musikproduktionen der Kreativagentur LOFT ARTS.",
   "loftarts.description": "LOFT ARTS ist eine mehrfach ausgezeichnete Kreativagentur und Videoproduktion, gegründet von den Filmemachern Leo Stolz und Niklas von Klitzing, bekannt für unverwechselbares Storytelling zwischen Musik, Kultur und Markenarbeit. Leo Asal wirkt bei mehreren musikalischen Produktionen von LOFT ARTS als Schlagzeuger und Musical Director mit und prägt so den Sound hinter ihren Projekten.",
 
   "head.jakobmanz.title": "The Jakob Manz Project – Leo Asal",
+
+  "head.jakobmanz.description": "The Jakob Manz Project mit Leo Asal am Schlagzeug: eine der erfolgreichsten Bands im jungen deutschen Jazz.",
   "jakobmanz.description": "Mit frischem, mitreißendem Sound ist The Jakob Manz Project eine der erfolgreichsten Bands im jungen deutschen Jazz. Ihr Debütalbum „Natural Energy“ erschien im April 2020 beim renommierten Label ACT. Die Band hat ihr Publikum mit zahlreichen Konzerten begeistert, unter anderem bei Auftritten auf großen Festivals wie dem Elbjazz Festival, den Leverkusener Jazztagen, dem LOTOS Jazzfestival (Polen) und Jazz Baltica.",
 
   "head.baensch.title": "Jakob Bänsch Quartett – Leo Asal",
+
+  "head.baensch.description": "Jakob Bänsch Quartett: Trompete, Klavier, Bass und Leo Asal am Schlagzeug. Alben, Fotos und Videos.",
   "baensch.description1": "Das Jakob Bänsch Quartett (samt der Band vom Debütalbum „Opening“) besteht aus Jakob Bänsch (Trompete, Flügelhorn), Niklas Roever (Klavier), Jakob Obleser (Bass) und Leo Asal (Schlagzeug). Sie spielen vor allem Kompositionen des Bandleaders, inspiriert von Komponisten wie Herbie Hancock, Richie Beirach, Maria Schneider, Maurice Ravel und Gustav Mahler.",
   "baensch.description2": "Ihre Musik verbindet lyrische Melodien, virtuosen Jazz, atmosphärische Klanglandschaften und sinfonische klassische Elemente. Das von klassischen Werken beeinflusste, in Leitmotive und Akte gegliederte Konzertprogramm schafft ein wahrhaft immersives Erlebnis.",
 
   "head.ketzberg.title": "Ketzberg – Leo Asal",
+
+  "head.ketzberg.description": "Ketzberg: poppiger Soul und RnB aus Köln, auf Deutsch gesungen, mit Leo Asal am Schlagzeug.",
   "ketzberg.description": "Poppiger Soul &amp; RnB aus Köln, gesungen auf Deutsch.",
 
   "head.haertelasal.title": "Härtel / Asal Duo – Leo Asal",
+
+  "head.haertelasal.description": "Härtel / Asal Duo: Bassist Charly Härtel und Schlagzeuger Leo Asal verbinden Jazz und Songwriting.",
   "haertelasal.eyebrow": "Jetzt erhältlich",
   "haertelasal.albumLine": "„Ein Tag wie ein anderer“ (Album)",
   "haertelasal.buyCd": "CD kaufen",
@@ -79,9 +89,11 @@
   "head.contact.title": "Kontakt – Leo Asal",
   "contact.eyebrow": "Kontakt aufnehmen",
   "contact.heading": "Kontakt",
-  "contact.reachMe": "Erreich mich",
+  "contact.reachMe": "Schreib mir",
 
   "head.yamuna.title": "YAMUNA – Leo Asal",
+
+  "head.yamuna.description": "YAMUNA, das Duo von Schlagzeuger Leo Asal: Hip-Hop, der in Jazz, Drum and Bass, Lo-Fi und improvisierte Musik vorstößt.",
   "yamuna.eyebrow": "Jetzt erhältlich",
   "yamuna.albumLine": "„Focus &amp; Distraction“ (Album)",
   "yamuna.listenBuy": "Anhören / Vinyl kaufen",
