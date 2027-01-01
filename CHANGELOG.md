@@ -5,6 +5,7 @@ Aktueller Zustand/Architektur steht in `CLAUDE.md`, nicht hier.
 
 ## Erledigt (chronologisch, neueste zuerst)
 
+- **Copyright auf 2027 (2027-01-01).** Footer-Zeile auf allen 9 Seiten, die eine haben.
 - **Blog-Videos im Magazin-Stil (2027-01-01).** Leo gefielen die eingebetteten
   Player nicht; von 3 Varianten (Bühne, Player, Magazin) gewählt: Magazin.
   Bild und Titel abwechselnd, Player lädt erst beim Klick, Vorschaubilder
