@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="head.index.title">Leo Asal</title>
 <meta name="description" content="Leo Asal is a drummer, composer and educator based in Cologne, moving between jazz, hip-hop and electronic music." data-i18n-attr="content:head.index.description">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -79,15 +79,33 @@
 
     <article class="blog-post">
       <h3 data-i18n="blog.videos.heading">New videos</h3>
-      <div class="video-grid">
-        <div class="video-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/jxH2CAJD75k" title="Leo Asal – Drum Solo (Drumcam)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <div class="video-features">
+        <div class="video-feature">
+          <a class="video-facade" href="https://www.youtube.com/watch?v=jxH2CAJD75k" data-video="jxH2CAJD75k" target="_blank" rel="noopener" aria-label="Leo Asal – Drum Solo (Drumcam)">
+            <img src="assets/images/blog-video-jxH2CAJD75k.jpg" alt="" width="1280" height="720" loading="lazy">
+          </a>
+          <div class="video-feature-text">
+            <span>Drumcam</span>
+            <h4>Drum Solo</h4>
+          </div>
         </div>
-        <div class="video-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/7-XzRCCTFO4" title="Leo Asal w/ Jakob Manz – Drum Cam (2026)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div class="video-feature">
+          <a class="video-facade" href="https://www.youtube.com/watch?v=7-XzRCCTFO4" data-video="7-XzRCCTFO4" target="_blank" rel="noopener" aria-label="Leo Asal w/ Jakob Manz – Drum Cam (2026)">
+            <img src="assets/images/blog-video-7-XzRCCTFO4.jpg" alt="" width="1280" height="720" loading="lazy">
+          </a>
+          <div class="video-feature-text">
+            <span>Drum Cam · 2026</span>
+            <h4 data-i18n="blog.videos.manz">With Jakob Manz</h4>
+          </div>
         </div>
-        <div class="video-embed">
-          <iframe src="https://www.youtube-nocookie.com/embed/ZxzGn_ccEfU" title="Which music format ruled the U.S.? (1973–2025)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div class="video-feature">
+          <a class="video-facade" href="https://www.youtube.com/watch?v=ZxzGn_ccEfU" data-video="ZxzGn_ccEfU" target="_blank" rel="noopener" aria-label="Which music format ruled the U.S.? (1973–2025)">
+            <img src="assets/images/blog-video-ZxzGn_ccEfU.jpg" alt="" width="1280" height="720" loading="lazy">
+          </a>
+          <div class="video-feature-text">
+            <span>1973–2025</span>
+            <h4>Which music format ruled the U.S.?</h4>
+          </div>
         </div>
       </div>
     </article>
@@ -387,6 +405,7 @@
 </footer>
 
 <script src="assets/js/i18n.js"></script>
+<script src="assets/js/video-facade.js"></script>
 <script src="assets/js/dates.js"></script>
 <script src="assets/js/menu.js"></script>
 <script src="assets/js/anchor-scroll.js"></script>

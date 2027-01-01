@@ -142,8 +142,14 @@ index.html                    Startseite: Hero (Foto + Name), danach direkt im A
                                `clamp(2rem,5.5vw,3.2rem)`) — Leo fand die h1-Größe der
                                alten Einzelseiten schön, aber beim Scrollen durch mehrere
                                Sektionen hintereinander zu groß. Blog-Sektion: ein `.blog-post`
-                               „New videos“ (`blog.videos.heading`) mit YouTube-Embeds im
-                               `.video-grid`, neuestes zuerst.
+                               „New videos“ (`blog.videos.heading`), neuestes zuerst, als
+                               Magazin-Zeilen (`.video-features` > `.video-feature`,
+                               Video/Titel abwechselnd links und rechts). Je Video:
+                               `a.video-facade` mit `data-video`, lokalem Vorschaubild
+                               `assets/images/blog-video-<ID>.jpg` (1280×720) und
+                               `.video-feature-text`; `assets/js/video-facade.js`
+                               lädt den Player erst beim Klick. Projektseiten nutzen
+                               weiter `.video-grid`.
                                Artikel-Titel sind hier `h3` (`clamp(1.4rem,3vw,1.75rem)`,
                                eigene Größe da globales h3 nur 1.2rem wäre). Neue
                                Blog-Einträge oben in der `#blog`-Sektion einfügen.
@@ -152,8 +158,7 @@ index.html                    Startseite: Hero (Foto + Name), danach direkt im A
                                `src`, `assets/js/release.js` nach dem Eintrag laden (derzeit
                                nirgends eingebunden)
                                (prüft nur beim Seitenaufruf, clientseitig).
-                               ACHTUNG: dadurch lädt die Startseite 3 youtube-nocookie-
-                               iframes beim Laden. Nav zeigt per Scrollspy
+                               Die Startseite lädt vor dem Klick nichts von YouTube. Nav zeigt per Scrollspy
                                (`assets/js/anchor-scroll.js`) an, in welcher Sektion man
                                gerade ist (`aria-current="location"` auf dem Nav-Link)
 blog.html, bio.html,          NUR NOCH REDIRECT-STUBS auf index.html#blog/#bio/#dates/

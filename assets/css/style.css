@@ -581,6 +581,82 @@ p { margin: 0 0 1em; }
   margin-top: 0.5rem;
 }
 
+/* ---------- Blog-Videos: Magazin-Zeilen ---------- */
+
+.video-features { margin: 1.5rem 0 0; }
+
+.video-feature {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.video-facade {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--ink);
+}
+
+.video-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+}
+
+.video-facade:hover img { transform: scale(1.03); opacity: 0.85; }
+
+/* Play-Knopf oben rechts: unten links steht Text in den Vorschaubildern */
+.video-facade::before,
+.video-facade::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+}
+
+.video-facade::before {
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.video-facade::after {
+  top: 27px;
+  right: 27px;
+  border-left: 14px solid var(--plum);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+
+.video-facade:hover::before { background: var(--accent); }
+
+.video-feature-text span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--accent-dark);
+}
+
+.video-feature-text h4 {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  line-height: 1.2;
+}
+
+@media (min-width: 700px) {
+  .video-feature { grid-template-columns: 3fr 2fr; gap: 2rem; }
+  .video-feature:nth-child(even) { grid-template-columns: 2fr 3fr; }
+  .video-feature:nth-child(even) > :first-child { order: 2; }
+}
+
 /* ---------- Bio ---------- */
 
 .bio-portrait {

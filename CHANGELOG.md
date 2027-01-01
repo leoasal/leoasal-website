@@ -5,6 +5,10 @@ Aktueller Zustand/Architektur steht in `CLAUDE.md`, nicht hier.
 
 ## Erledigt (chronologisch, neueste zuerst)
 
+- **Blog-Videos im Magazin-Stil (2027-01-01).** Leo gefielen die eingebetteten
+  Player nicht; von 3 Varianten (Bühne, Player, Magazin) gewählt: Magazin.
+  Bild und Titel abwechselnd, Player lädt erst beim Klick, Vorschaubilder
+  liegen lokal.
 - **Dritter Begriff im Hero (2026-12-30):** „Educator“ / „Lehrer“ / „Profesor“,
   auch in der Meta-Beschreibung der Startseite. Spanisch durchgehend „batería“
   statt „baterista“ (Spanien).
